@@ -1,0 +1,49 @@
+.properties-panel {
+  padding: 1rem;
+  color: #e2e8f0;
+  font-size: 0.875rem;
+
+  &__title {
+    margin: 0 0 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-bottom: 1rem;
+
+    input {
+      padding: 0.4rem 0.5rem;
+      border: 1px solid #334155;
+      border-radius: 4px;
+      background: #0f172a;
+      color: #f8fafc;
+    }
+  }
+
+  &__section {
+    margin-bottom: 1rem;
+
+    h3 {
+      margin: 0 0 0.5rem;
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #94a3b8;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 1.1rem;
+    }
+  }
+
+  &__hint {
+    margin: 0;
+    color: #64748b;
+    font-style: italic;
+  }
+}

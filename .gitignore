@@ -1,0 +1,115 @@
+# --- OS ---
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# --- Entorno y secretos ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials.json
+service-account*.json
+
+# --- Logs ---
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# --- Node / Angular (emitickets-canvas-sandbox) ---
+node_modules/
+dist/
+tmp/
+out-tsc/
+.angular/
+.nx/
+.sass-cache/
+connect.lock
+coverage/
+libpeerconnection.log
+testem.log
+/typings
+*.tsbuildinfo
+
+# --- Laravel API ---
+/vendor/
+/bootstrap/cache/*.php
+!/bootstrap/cache/.gitkeep
+/storage/*.key
+/storage/app/public/*
+!/storage/app/public/.gitkeep
+/storage/framework/cache/data/*
+!/storage/framework/cache/data/.gitkeep
+/storage/framework/sessions/*
+!/storage/framework/sessions/.gitkeep
+/storage/framework/testing/*
+!/storage/framework/testing/.gitkeep
+/storage/framework/views/*
+!/storage/framework/views/.gitkeep
+/storage/logs/*
+!/storage/logs/.gitkeep
+.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+auth.json
+
+# --- Node.js microservicio (Socket.io) ---
+# (node_modules y dist ya cubiertos arriba)
+
+# --- Bases de datos y dumps ---
+*.sql
+*.sqlite
+*.sqlite3
+dump/
+dumps/
+mongo-data/
+redis-data/
+
+# --- Docker (si se añade después) ---
+docker-compose.override.yml
+
+# --- IDEs y editores ---
+.idea/
+*.iml
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# --- Build / caché misc ---
+.cache/
+.parcel-cache/
+.turbo/
+.next/
+.nuxt/
+.vercel/
+.netlify/
+*.local
+
+# --- Tests y reportes ---
+/coverage
+/reports
+.nyc_output/
+junit.xml

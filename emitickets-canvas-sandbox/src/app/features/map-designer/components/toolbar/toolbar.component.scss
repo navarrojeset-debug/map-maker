@@ -1,0 +1,38 @@
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.75rem 0.5rem;
+
+  &__btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.5rem;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: #e2e8f0;
+    cursor: pointer;
+    font-size: 0.65rem;
+
+    &:hover:not(:disabled) {
+      background: #1e293b;
+    }
+
+    &--active {
+      border-color: #38bdf8;
+      background: #0c4a6e;
+    }
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+  }
+
+  &__icon {
+    font-size: 1.1rem;
+  }
+}

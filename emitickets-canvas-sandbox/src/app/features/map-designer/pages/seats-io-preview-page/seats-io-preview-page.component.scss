@@ -1,0 +1,48 @@
+.seats-preview-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #f1f5f9;
+}
+
+.seats-preview-page__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.25rem;
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+.seats-preview-page__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.seats-preview-page__logo {
+  font-weight: 700;
+}
+
+.seats-preview-page__badge {
+  font-size: 0.75rem;
+  padding: 0.125rem 0.5rem;
+  background: #334155;
+  border-radius: 0.25rem;
+}
+
+.seats-preview-page__link {
+  color: #93c5fd;
+  text-decoration: none;
+  font-size: 0.875rem;
+}
+
+.seats-preview-page__link:hover {
+  text-decoration: underline;
+}
+
+.seats-preview-page__main {
+  flex: 1;
+  min-height: 0;
+  padding: 1rem;
+}

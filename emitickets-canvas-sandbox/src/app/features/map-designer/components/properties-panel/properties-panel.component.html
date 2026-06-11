@@ -1,0 +1,32 @@
+<aside class="properties-panel">
+  <h2 class="properties-panel__title">Propiedades</h2>
+
+  <label class="properties-panel__field">
+    <span>Nombre del recinto</span>
+    <input
+      type="text"
+      [value]="layoutName"
+      (change)="onNameChange($any($event.target).value)"
+    />
+  </label>
+
+  <section class="properties-panel__section">
+    <h3>Escala</h3>
+    <p *ngIf="store.layout.canvas_meta.pixels_per_meter; else notCalibrated">
+      {{ store.layout.canvas_meta.pixels_per_meter | number: '1.2-2' }} px/m
+    </p>
+    <ng-template #notCalibrated>
+      <p class="properties-panel__hint">Pendiente de calibración</p>
+    </ng-template>
+  </section>
+
+  <section class="properties-panel__section">
+    <h3>Zonas</h3>
+    <ul *ngIf="store.layout.zonas.length; else noZonas">
+      <li *ngFor="let zona of store.layout.zonas">{{ zona.nombre }}</li>
+    </ul>
+    <ng-template #noZonas>
+      <p class="properties-panel__hint">Sin zonas agrupadas aún</p>
+    </ng-template>
+  </section>
+</aside>

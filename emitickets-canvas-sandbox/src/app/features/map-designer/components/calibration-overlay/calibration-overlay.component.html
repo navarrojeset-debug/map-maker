@@ -1,0 +1,41 @@
+<div
+  class="calibration-overlay"
+  [class.calibration-overlay--active]="active"
+  (pointerdown)="onPointerDown($event)"
+  (pointermove)="onPointerMove($event)"
+  (pointerup)="onPointerUp()"
+>
+  <p *ngIf="active && !showMetersPrompt" class="calibration-overlay__hint">
+    Trace una línea sobre una distancia conocida del plano (A → B).
+  </p>
+
+  <svg *ngIf="draft" class="calibration-overlay__svg">
+    <line
+      [attr.x1]="draft.x1"
+      [attr.y1]="draft.y1"
+      [attr.x2]="draft.x2"
+      [attr.y2]="draft.y2"
+    />
+  </svg>
+
+  <form
+    *ngIf="showMetersPrompt"
+    class="calibration-overlay__form"
+    (submit)="$event.preventDefault(); confirmMeters()"
+  >
+    <label>
+      Distancia real (metros)
+      <input
+        type="number"
+        min="0.01"
+        step="0.01"
+        [(ngModel)]="metersInput"
+        name="meters"
+      />
+    </label>
+    <div class="calibration-overlay__actions">
+      <button type="button" (click)="cancel()">Cancelar</button>
+      <button type="submit">Confirmar escala</button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,48 @@
+<section class="seats-io-chart">
+  <header class="seats-io-chart__header">
+    <div>
+      <h2 class="seats-io-chart__title">Mapa de compra — Seats.io</h2>
+      <p class="seats-io-chart__subtitle">
+        VIP (azul) · Plata (amarillo) · Bronce (rosa) · Escenario (gris, no vendible)
+      </p>
+    </div>
+
+    <div class="seats-io-chart__status">
+      <span
+        class="seats-io-chart__badge"
+        [class.seats-io-chart__badge--live]="isConnected"
+      >
+        {{ realtimeLabel }}
+      </span>
+    </div>
+  </header>
+
+  <aside class="seats-io-chart__legend" aria-label="Leyenda de categorías">
+    <div
+      *ngFor="let cat of categories"
+      class="seats-io-chart__legend-item"
+    >
+      <span
+        class="seats-io-chart__swatch"
+        [style.background-color]="cat.color"
+      ></span>
+      <span>{{ cat.label }}</span>
+      <span class="seats-io-chart__price">${{ cat.price }}</span>
+    </div>
+    <div class="seats-io-chart__legend-item">
+      <span
+        class="seats-io-chart__swatch seats-io-chart__swatch--stage"
+      ></span>
+      <span>{{ venueZones.stage.label }}</span>
+    </div>
+  </aside>
+
+  <p *ngIf="error" class="seats-io-chart__error" role="alert">{{ error }}</p>
+  <p *ngIf="loading" class="seats-io-chart__loading">Cargando mapa…</p>
+
+  <div
+    #chartContainer
+    class="seats-io-chart__container"
+    [class.seats-io-chart__container--hidden]="loading || !!error"
+  ></div>
+</section>

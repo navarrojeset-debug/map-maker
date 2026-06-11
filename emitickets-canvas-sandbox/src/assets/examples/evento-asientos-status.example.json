@@ -1,0 +1,23 @@
+{
+  "_id": "status_evento_concierto_2026",
+  "tenant_id": "tenant_moviro_01",
+  "evento_id": "laravel_ev_883",
+  "layout_id": "rec_teatro_peon_contreras",
+  "asientos": {
+    "A-1": {
+      "status": "vendido",
+      "canal": "taquilla_fisica",
+      "ticket_id": "tk_8839",
+      "updated_at": "2026-05-20T22:00:00Z"
+    },
+    "A-2": {
+      "status": "hold",
+      "expires_at": "2026-05-20T23:15:00Z",
+      "session_id": "sess_node_991",
+      "updated_at": "2026-05-20T23:05:00Z"
+    },
+    "B-1": {
+      "status": "disponible"
+    }
+  }
+}

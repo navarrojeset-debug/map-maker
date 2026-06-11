@@ -1,0 +1,11 @@
+<label class="range-slider">
+  <span class="range-slider__label">{{ label }}: {{ value }}{{ unit }}</span>
+  <input
+    type="range"
+    [min]="min"
+    [max]="max"
+    [step]="step"
+    [value]="value"
+    (input)="onInput($event)"
+  />
+</label>

@@ -1,0 +1,16 @@
+<nav class="toolbar" aria-label="Herramientas del diseñador">
+  <ng-container *ngIf="isCalibrated$ | async as calibrated">
+    <button
+      *ngFor="let tool of tools"
+      type="button"
+      class="toolbar__btn"
+      [class.toolbar__btn--active]="(activeTool$ | async) === tool.mode"
+      [disabled]="isDisabled(tool, calibrated)"
+      [title]="isDisabled(tool, calibrated) ? 'Calibre el plano antes de usar esta herramienta' : tool.label"
+      (click)="selectTool(tool.mode, calibrated, tool)"
+    >
+      <span class="toolbar__icon" aria-hidden="true">{{ tool.icon }}</span>
+      <span class="toolbar__label">{{ tool.label }}</span>
+    </button>
+  </ng-container>
+</nav>

@@ -1,0 +1,29 @@
+{
+  "tenant_id": "tenant_sandbox_01",
+  "nombre": "Recinto de ejemplo",
+  "canvas_meta": {
+    "width": 1920,
+    "height": 1080,
+    "pixels_per_meter": 45,
+    "background": {
+      "opacity": 0.75,
+      "calibrationLine": { "x1": 100, "y1": 100, "x2": 400, "y2": 100 }
+    }
+  },
+  "zonas": [
+    {
+      "id": "platea-alta",
+      "nombre": "Platea Alta",
+      "tipo": "asignado",
+      "filas": [
+        {
+          "fila_label": "Fila A",
+          "asientos": [
+            { "asiento_id": "A-1", "x": 500, "y": 600, "tipo": "silla" },
+            { "asiento_id": "A-2", "x": 525, "y": 600, "tipo": "silla" }
+          ]
+        }
+      ]
+    }
+  ]
+}

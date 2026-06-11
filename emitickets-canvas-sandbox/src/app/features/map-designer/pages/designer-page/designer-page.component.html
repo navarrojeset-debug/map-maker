@@ -1,0 +1,48 @@
+<div class="designer-page">
+  <header class="designer-page__header">
+    <div class="designer-page__brand">
+      <span class="designer-page__logo">Emitickets</span>
+      <span class="designer-page__badge">Canvas Sandbox</span>
+    </div>
+    <div class="designer-page__actions">
+      <a routerLink="/designer/seats" class="designer-page__link">Vista Seats.io</a>
+      <app-file-input
+        accept="image/jpeg,image/png"
+        label="Cargar plano"
+        (fileSelected)="onBackgroundFile($event)"
+      ></app-file-input>
+      <app-file-input
+        accept="application/json,.json"
+        label="Importar JSON"
+        (fileSelected)="onImportLayout($event)"
+      ></app-file-input>
+      <button type="button" class="designer-page__btn" (click)="exportLayout()">
+        Exportar JSON
+      </button>
+    </div>
+  </header>
+
+  <p *ngIf="importError" class="designer-page__error" role="alert">{{ importError }}</p>
+
+  <div class="designer-page__workspace">
+    <app-toolbar></app-toolbar>
+
+    <main class="designer-page__canvas-wrap">
+      <app-canvas-stage [layout]="store.layout"></app-canvas-stage>
+      <app-calibration-overlay
+        [active]="showCalibration && hasBackground"
+        [canvasMeta]="store.layout.canvas_meta"
+        (calibrationConfirmed)="onCalibrationConfirmed($event)"
+      ></app-calibration-overlay>
+    </main>
+
+    <app-properties-panel></app-properties-panel>
+  </div>
+
+  <footer class="designer-page__footer">
+    <app-opacity-control [disabled]="!hasBackground"></app-opacity-control>
+    <span class="designer-page__meta">
+      Lienzo {{ store.layout.canvas_meta.width }}×{{ store.layout.canvas_meta.height }} px
+    </span>
+  </footer>
+</div>
